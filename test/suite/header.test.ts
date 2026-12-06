@@ -1,6 +1,6 @@
 import * as assert from "assert";
 import { HEADER, isJBangHeader } from "../../src/JBangDirectives";
-import { isJBangFile } from "../../src/JBangUtils";
+import { findDepsInsertLine, isJBangFile } from "../../src/JBangUtils";
 
 // See https://github.com/jbangdev/jbang/issues/2351
 suite("JBang header detection", () => {
@@ -24,6 +24,12 @@ suite("JBang header detection", () => {
     assert.ok(isJBangFile(`${execHeader}\nclass Hello {}`));
     assert.ok(isJBangFile(`${olderHeader}\nclass Hello {}`));
     assert.ok(!isJBangFile("class Hello {}"));
+  });
+
+  test("new //DEPS go below either header", () => {
+    assert.strictEqual(findDepsInsertLine([execHeader, "", "class Hello {}"]), 1);
+    assert.strictEqual(findDepsInsertLine([olderHeader, "", "class Hello {}"]), 1);
+    assert.strictEqual(findDepsInsertLine([execHeader, "//DEPS a:b:1", "class Hello {}"]), 2);
   });
 
   test("header completion offers the exec-based header", () => {
