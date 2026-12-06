@@ -10,7 +10,7 @@ import {
   window,
   workspace,
 } from "vscode";
-import { HEADER_PREFIX } from "../JBangDirectives";
+import { isJBangHeader } from "../JBangDirectives";
 import { DEPS_PREFIX } from "../JBangUtils";
 import { compareVersions } from "../models/Version";
 import { createFetchOptions } from "../utils/fetchUtils";
@@ -200,7 +200,7 @@ function findNextDepsLine(document: TextDocument): number {
   let lastDepsIndex = 0;
   for (let index = 0; index < Math.min(lines.length, 100); index++) {
     const line = lines[index];
-    if (line.startsWith(DEPS_PREFIX) || line.startsWith(HEADER_PREFIX)) {
+    if (line.startsWith(DEPS_PREFIX) || isJBangHeader(line)) {
       lastDepsIndex = index;
     }
   }
