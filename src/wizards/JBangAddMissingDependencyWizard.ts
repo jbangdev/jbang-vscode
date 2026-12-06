@@ -10,8 +10,7 @@ import {
   window,
   workspace,
 } from "vscode";
-import { isJBangHeader } from "../JBangDirectives";
-import { DEPS_PREFIX } from "../JBangUtils";
+import { findDepsInsertLine } from "../JBangUtils";
 import { compareVersions } from "../models/Version";
 import { createFetchOptions } from "../utils/fetchUtils";
 import { MultiStepInput, QuickPickParameters } from "./multiStepsUtils";
@@ -196,13 +195,5 @@ function sortNamespaces(namespaces: string[], reference: string): string[] {
 }
 
 function findNextDepsLine(document: TextDocument): number {
-  const lines = document.getText().split(/\r?\n/);
-  let lastDepsIndex = 0;
-  for (let index = 0; index < Math.min(lines.length, 100); index++) {
-    const line = lines[index];
-    if (line.startsWith(DEPS_PREFIX) || isJBangHeader(line)) {
-      lastDepsIndex = index;
-    }
-  }
-  return lastDepsIndex + 1;
+  return findDepsInsertLine(document.getText().split(/\r?\n/));
 }

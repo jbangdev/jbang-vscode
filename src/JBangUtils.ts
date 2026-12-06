@@ -21,6 +21,21 @@ export function isJBangFile(content: string | string[]): boolean {
 
 export const DEPS_PREFIX = `${DEPS.prefix()} `;
 
+/**
+ * Line index where a new //DEPS line goes: below the last //DEPS line or the
+ * JBang header within the first 100 lines.
+ */
+export function findDepsInsertLine(lines: string[]): number {
+  let lastDepsIndex = 0;
+  for (let index = 0; index < Math.min(lines.length, 100); index++) {
+    const line = lines[index];
+    if (line.startsWith(DEPS_PREFIX) || isJBangHeader(line)) {
+      lastDepsIndex = index;
+    }
+  }
+  return lastDepsIndex + 1;
+}
+
 export function isJBangDirective(line: string): boolean {
   //TODO: detect @Grab/@Grape
   return (
