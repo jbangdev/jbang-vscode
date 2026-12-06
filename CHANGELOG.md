@@ -2,6 +2,9 @@
 
 All notable changes to the **JBang** extension will be documented in this file.
 
+## [Unreleased]
+- Recognize scripts using the exec-based header `///usr/bin/env true; exec jbang "$0" "$@"` (and the self-bootstrapping variant) as JBang files, and offer that header in completion. The older `///usr/bin/env jbang "$0" "$@" ; exit $?` keeps working ([jbangdev/jbang#2351](https://github.com/jbangdev/jbang/issues/2351))
+
 ## [0.12.0] 17/03/2025
 - Added support for pasting Maven XML dependency snippets as JBang `//DEPS` (requires VS Code 1.97+)
 - Added Quarkus'`Q:CONFIG` syntax highlighting and completion

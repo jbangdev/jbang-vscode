@@ -92,11 +92,23 @@ export const QUARKUS_CONFIG = new Directive(
 
 //Special case
 export const FILES_PREFIX = `${FILES.prefix()} `;
+// Older header prefix: ///usr/bin/env jbang "$0" "$@" ; exit $?
 export const HEADER_PREFIX = "///usr/bin/env jbang ";
+// The exec form makes the script's process become java, so signals sent to it
+// reach java instead of a waiting shell (https://github.com/jbangdev/jbang/issues/2351)
 export const HEADER = new Directive(
-  `${HEADER_PREFIX}"$0" "$@" ; exit $?`,
+  `///usr/bin/env true; exec jbang "$0" "$@"`,
   "JBang header"
 ); //Not really a directive, but hey
+
+/**
+ * Whether the line is a JBang script header: the older
+ * `///usr/bin/env jbang "$0" "$@" ; exit $?`, the exec-based
+ * `///usr/bin/env true; exec jbang "$0" "$@"` or a self-bootstrapping variant.
+ */
+export function isJBangHeader(line: string): boolean {
+  return line.startsWith("///usr/bin/env ") && line.includes("jbang");
+}
 
 export const JBANG_DIRECTIVES = [
   JAVA,

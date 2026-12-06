@@ -1,5 +1,5 @@
 import { TextDocument } from "vscode";
-import { DEPS, HEADER_PREFIX, JBANG_DIRECTIVES } from "./JBangDirectives";
+import { DEPS, isJBangHeader, JBANG_DIRECTIVES } from "./JBangDirectives";
 
 export const SUPPORTED_LANGUAGES = [
   "java",
@@ -24,7 +24,7 @@ export const DEPS_PREFIX = `${DEPS.prefix()} `;
 export function isJBangDirective(line: string): boolean {
   //TODO: detect @Grab/@Grape
   return (
-    line.startsWith(HEADER_PREFIX) ||
+    isJBangHeader(line) ||
     JBANG_DIRECTIVES.find((directive) => {
       return directive.matches(line);
     }) !== undefined
