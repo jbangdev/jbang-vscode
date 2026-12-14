@@ -4,14 +4,9 @@
 
 import { env, Terminal } from "vscode";
 import { executeCommand } from "./cpUtils";
+import { WindowsShellType, windowsShellType } from "./shellCommand";
 
-export enum WindowsShellType {
-  CMD = "Command Prompt",
-  POWER_SHELL = "PowerShell",
-  GIT_BASH = "Git Bash",
-  WSL = "WSL Bash",
-  OTHERS = "Others",
-}
+export { WindowsShellType } from "./shellCommand";
 
 export async function formattedPathForTerminal(
   filepath: string
@@ -25,19 +20,6 @@ export async function formattedPathForTerminal(
     }
   } else {
     return filepath;
-  }
-}
-
-export function getCommand(cmd: string): string {
-  if (process.platform === "win32") {
-    switch (currentWindowsShell()) {
-      case WindowsShellType.POWER_SHELL:
-        return `cmd /c ${cmd}`; // PowerShell
-      default:
-        return cmd; // others, try using common one.
-    }
-  } else {
-    return cmd;
   }
 }
 
@@ -64,23 +46,7 @@ export async function getCDCommand(cwd: string): Promise<string> {
 }
 
 export function currentWindowsShell(): WindowsShellType {
-  const currentWindowsShellPath: string = env.shell;
-
-  if (currentWindowsShellPath.endsWith("cmd.exe")) {
-    return WindowsShellType.CMD;
-  } else if (currentWindowsShellPath.endsWith("powershell.exe")) {
-    return WindowsShellType.POWER_SHELL;
-  } else if (
-    currentWindowsShellPath.endsWith("bash.exe") ||
-    currentWindowsShellPath.endsWith("wsl.exe")
-  ) {
-    if (currentWindowsShellPath.includes("Git")) {
-      return WindowsShellType.GIT_BASH;
-    }
-    return WindowsShellType.WSL;
-  } else {
-    return WindowsShellType.OTHERS;
-  }
+  return windowsShellType(env.shell);
 }
 
 function toDefaultWslPath(p: string): string {
