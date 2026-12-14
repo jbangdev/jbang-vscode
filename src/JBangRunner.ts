@@ -5,6 +5,8 @@ import {
   terminalCommandRunner,
 } from "./terminal/terminalCommandRunner";
 import { saveIfNeeded } from "./utils/fileUtils";
+import { jbangCommandLine } from "./utils/shellCommand";
+import { currentWindowsShell } from "./utils/shellUtils";
 
 export class JBangRunner {
   constructor() {}
@@ -21,7 +23,7 @@ export class JBangRunner {
   public async runJBang(uri: Uri): Promise<Terminal> {
     await saveIfNeeded(uri);
     const exec = jbang();
-    const command = `${exec} "${uri.fsPath}"`;
+    const command = jbangCommand(exec, `"${uri.fsPath}"`);
     const name =
       "JBang - " + uri.fsPath.substring(uri.fsPath.lastIndexOf("/") + 1);
     let terminalOptions = { name } as ITerminalOptions;
@@ -30,7 +32,7 @@ export class JBangRunner {
 
   public async exportNative(uri: Uri): Promise<Terminal> {
     const exec = jbang();
-    const command = `${exec} export native "${uri.fsPath}"`;
+    const command = jbangCommand(exec, `export native "${uri.fsPath}"`);
     const name =
       "JBang - " + uri.fsPath.substring(uri.fsPath.lastIndexOf("/") + 1);
     let terminalOptions = { name } as ITerminalOptions;
@@ -50,12 +52,19 @@ export class JBangRunner {
     if (appName) {
       options += `--name ${appName} `;
     }
-    const command = `${exec} app install ${options} "${uri.fsPath}"`;
+    const command = jbangCommand(
+      exec,
+      `app install ${options} "${uri.fsPath}"`
+    );
     const name =
       "JBang - " + uri.fsPath.substring(uri.fsPath.lastIndexOf("/") + 1);
     let terminalOptions = { name } as ITerminalOptions;
     return await terminalCommandRunner.runInTerminal(command, terminalOptions);
   }
+}
+
+function jbangCommand(exec: string, args: string): string {
+  return jbangCommandLine(exec, args, process.platform, currentWindowsShell());
 }
 
 export default new JBangRunner();

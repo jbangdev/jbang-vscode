@@ -4,6 +4,7 @@ All notable changes to the **JBang** extension will be documented in this file.
 
 ## [Unreleased]
 - Recognize scripts using the exec-based header `///usr/bin/env true; exec jbang "$0" "$@"` (and the self-bootstrapping variant) as JBang files, and offer that header in completion. The older `///usr/bin/env jbang "$0" "$@" ; exit $?` keeps working ([jbangdev/jbang#2351](https://github.com/jbangdev/jbang/issues/2351))
+- Fixed `Run JBang` and the other terminal commands on Windows with Git Bash, MSYS2 or PowerShell 7 as the terminal, and when `jbang.home` or the script path contains spaces ([#188](https://github.com/jbangdev/jbang-vscode/issues/188))
 
 ## [0.12.0] 17/03/2025
 - Added support for pasting Maven XML dependency snippets as JBang `//DEPS` (requires VS Code 1.97+)

@@ -8,7 +8,6 @@ import {
   WindowsShellType,
   currentWindowsShell,
   getCDCommand,
-  getCommand,
   setupEnvForWSL,
 } from "../utils/shellUtils";
 
@@ -43,7 +42,7 @@ class TerminalCommandRunner implements Disposable {
     if (cwd) {
       this.terminals[name].sendText(await getCDCommand(cwd), true);
     }
-    this.terminals[name].sendText(getCommand(command), addNewLine);
+    this.terminals[name].sendText(command, addNewLine);
     return this.terminals[name];
   }
 
